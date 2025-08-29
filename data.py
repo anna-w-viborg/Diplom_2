@@ -5,30 +5,47 @@ from Diplom_2.generator import Generator
 
 
 class DataFor:
-    BASE_URL = 'https://stellarburgers.nomoreparties.site'
 
-    USER_CREATION = '/api/auth/register'  # ручка создания пользователя
-    USER_LOGIN = '/api/auth/login'
-    USER_DELETE = '/api/auth/user'
-    ORDER_CREATION = '/api/orders'
 
     #СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ
 
     #
     data_for_registration = {"email": Generator.email_generate(6), "password": Generator.password_generate(10), "name": Generator.name_generate(10)}
 
+    data_empty_fields = [
+    ({"email": Generator.email_generate(9), "password": "", "name": Generator.name_generate(10)}, "password"),
+    ({"email": "", "password": Generator.password_generate(8), "name": Generator.name_generate(10)}, "email"),
+    ({"email": Generator.email_generate(9), "password": Generator.password_generate(8), "name": ""}, "name"),
+]
+
     data_empty_field = {"email": Generator.email_generate(9), "password": "", "name": Generator.name_generate(10)}
     data_none_field = {"email": Generator.email_generate(9), "name": Generator.name_generate(10)}
 
+
+    wrong_login = {"email": Generator.email_generate(6), "password": password, }
+
+    wrong_password = {"email": email, "password": Generator.password_generate(6)}
+
+    ing_for_order = {
+            "ingredients": ["61c0c5a71d1f82001bdaaa6d", "61c0c5a71d1f82001bdaaa71", "61c0c5a71d1f82001bdaaa73",
+                            "61c0c5a71d1f82001bdaaa76", "61c0c5a71d1f82001bdaaa6c"]}
+
+    ing_empty = {"ingredients": []}
+
+    ing_wrong = {
+            "ingredients": ["61c0c5a71d1f82001bdaaagh", "61c0c5a71d1f82001bdaaalk", "61c0c5a71d1f82001bdaaa11",
+                            "61c0c5a71d1f82001bdaaa22", "61c0c5a71d1f82001bdaaa00"]}
+
+
     #Если пользователь существует, вернётся код ответа 403 Forbidden.
-   # USER_EXIST_ANSWER = {"success": false,
-      #  "message": "User already exists"}
+    USER_EXIST_ANSWER = {"success": False, "message": "User already exists"}
 
     #Если нет одного из полей, вернётся код ответа 403 Forbidden.
-   # NONE_FIELD = {"success": false,
-      #  "message": "Email, password and name are required fields"}
-    #
-
+    NONE_FIELD = {"success": False, "message": "Email, password and name are required fields"}
+    #Если при авторизации имя или пароль неверные или отсутствует одно из полей
+    WRONG_AUTHORIZATION = {"success": False, "message": "email or password are incorrect"}
+    NONE_INGREDIENTS = {"success": False, "message": "Ingredient ids must be provided"}
+    UN_AUTHORIZED = {"success": False, "message": "You should be authorised"}
 
 
     #data_of_ingredients
